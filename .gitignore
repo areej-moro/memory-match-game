@@ -9,3 +9,9 @@ venv/
 # IDE settings
 .vscode/
 
+# Game data
+results.json
+test_results.json
+*.bak
+*.tmp
+

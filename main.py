@@ -88,12 +88,23 @@ def main():
 
             display_board(game)
 
-            second = int(input("\nSelect second card position: "))
-            result = game.select_card(second)
+            # Ask only for the second card again until it is valid,
+            # because the first card is already selected.
+            while True:
+                try:
+                    second = int(input("\nSelect second card position: "))
+                    result = game.select_card(second)
 
-            if result == "ignored":
-                print("This card cannot be selected.")
-                continue
+                    if result != "ignored":
+                        break
+
+                    print("This card cannot be selected.")
+
+                except ValueError:
+                    print("Please enter a valid card number.")
+
+                except IndexError as error:
+                    print(error)
 
             if result == "match":
                 print("\nGreat! You found a matching pair.")
